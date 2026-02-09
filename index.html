@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De Cris para Dani 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      font-family: Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 28px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #question {
+      margin-bottom: 22px;
+      font-size: 1.15rem;
+      min-height: 48px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 14px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    #yes {
+      background: #ff2f68;
+      color: white;
+    }
+
+    #no {
+      background: #555;
+      color: white;
+    }
+
+    #finalMessage {
+      display: none;
+      font-size: 1.4rem;
+      margin-top: 18px;
+    }
+
+    /* Corazones */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: float 4s linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💌 De Cris para Dani</h1>
+    <div id="question">Dani… ¿quieres ser mi San Valentín? 🌹</div>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Sí 💖</button>
+      <button id="no">No 😢</button>
+    </div>
+
+    <div id="finalMessage">
+      😍💘 Sabía que dirías que sí 💘😍
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const finalMessage = document.getElementById("finalMessage");
+    const buttons = document.getElementById("buttons");
+
+    const messages = [
+      "¿Segura? 🤔",
+      "Piénsalo bien… 😶",
+      "Mira que soy buena opción 😌",
+      "Última oportunidad 😏",
+      "Ya casi no hay botón 😅"
+    ];
+
+    let scale = 1;
+    let clicks = 0;
+
+    noBtn.addEventListener("click", handleNo);
+    noBtn.addEventListener("touchstart", handleNo);
+
+    yesBtn.addEventListener("click", handleYes);
+    yesBtn.addEventListener("touchstart", handleYes);
+
+    function handleNo(e) {
+      e.preventDefault();
+
+      scale -= 0.15;
+      clicks++;
+
+      question.textContent =
+        messages[Math.min(clicks - 1, messages.length - 1)];
+
+      if (scale <= 0.25) {
+        noBtn.style.display = "none";
+      } else {
+        noBtn.style.transform = scale(${scale});
+      }
+    }
+
+    function handleYes(e) {
+      e.preventDefault();
+
+      buttons.style.display = "none";
+      question.style.display = "none";
+      finalMessage.style.display = "block";
+
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration =
+        Math.random() * 2 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+
+</body>
+</html>
